@@ -2,13 +2,30 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: "飞书插件文档",
+  titleTemplate: ":title - Feishu Plugin Docs",
   description: "OpenClaw 飞书插件详细使用指南",
+  lang: "zh-CN",
+  locales: {
+    root: {
+      label: "中文",
+      lang: "zh-CN",
+      title: "飞书插件文档",
+      description: "OpenClaw 飞书插件详细使用指南"
+    },
+    en: {
+      label: "English",
+      lang: "en",
+      title: "Feishu Plugin Docs",
+      description: "OpenClaw Feishu Plugin User Guide"
+    }
+  },
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
       { text: '快速开始', link: '/guide/getting-started' },
       { text: '配置指南', link: '/guide/configuration' },
       { text: '工具参考', link: '/tools/overview' },
+      { text: 'English', link: '/en/' }
     ],
     sidebar: {
       '/guide/': [
@@ -31,6 +48,29 @@ export default defineConfig({
             { text: '任务管理', link: '/tools/tasks' },
             { text: '知识库', link: '/tools/wiki' },
             { text: '云盘', link: '/tools/drive' },
+          ]
+        }
+      ],
+      '/en/guide/': [
+        {
+          text: 'Guide',
+          items: [
+            { text: 'Getting Started', link: '/en/guide/getting-started' },
+            { text: 'Configuration', link: '/en/guide/configuration' },
+            { text: 'Permissions', link: '/en/guide/permissions' },
+            { text: 'Security', link: '/en/guide/security' },
+          ]
+        },
+        {
+          text: 'Tools',
+          items: [
+            { text: 'Messaging', link: '/en/tools/messaging' },
+            { text: 'Docs', link: '/en/tools/docs' },
+            { text: 'Bitable', link: '/en/tools/bitable' },
+            { text: 'Calendar', link: '/en/tools/calendar' },
+            { text: 'Tasks', link: '/en/tools/tasks' },
+            { text: 'Wiki', link: '/en/tools/wiki' },
+            { text: 'Drive', link: '/en/tools/drive' },
           ]
         }
       ]
