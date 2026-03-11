@@ -1,0 +1,1 @@
+import{_ as a,o as e,c as r,ae as l}from"./chunks/framework.EHGTsUvI.js";const u=JSON.parse('{"title":"OpenClaw 飞书插件","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),i={name:"index.md"};function n(o,t,d,s,h,c){return e(),r("div",null,[...t[0]||(t[0]=[l("",9)])])}const f=a(i,[["render",n]]);export{u as __pageData,f as default};
