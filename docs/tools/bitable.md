@@ -43,6 +43,59 @@
 | 13 | 电话 | 字符串 | `"13800138000"` |
 | 15 | 超链接 | 对象 | `{link: "url", text: "文本"}` |
 | 17 | 附件 | 对象数组 | `[{file_token: "xxx"}]` |
+| 18 | 公式 | 只读 | 由公式自动计算 |
+| 20 | 进度 | 数字 0-100 | `50` |
+| 22 | 评分 | 数字 1-5 | `3` |
+| 24 | 货币 | 数字 | `99.99` |
+| 26 | 地理位置 | 对象 | `{lat: 39.9, lng: 116.4}` |
+| 27 | 单向关联 | 字符串数组（record_id）| `["recxxx"]` |
+| 28 | 双向关联 | 字符串数组（record_id）| `["recxxx"]` |
+| 30 | 创建人 | 自动填充 | 只读 |
+| 31 | 修改人 | 自动填充 | 只读 |
+| 32 | 按钮 | 元数据 | 仅 UI |
+| 33 | 链接 | 对象 | `{link: "url"}` |
+| 34 | 成员多选 | 对象数组 | `[{id: "ou_xxx"}, {id: "ou_yyy"}]` |
+
+## 高级字段配置
+
+### 单选字段（type: 3）
+
+```json
+{
+  "field_name": "状态",
+  "type": 3,
+  "property": {
+    "options": ["待处理", "进行中", "已完成"]
+  }
+}
+```
+
+### 数字字段（type: 2）
+
+```json
+{
+  "field_name": "价格",
+  "type": 2,
+  "property": {
+    "formatter": "0.00",
+    "symbol": "¥",
+    "precision": 2
+  }
+}
+```
+
+### 关联字段（type: 27/28）
+
+```json
+{
+  "field_name": "关联客户",
+  "type": 27,
+  "property": {
+    "table_id": "tblxxx",
+    "foreign_table_id": "tbl_yyy"
+  }
+}
+```
 
 ## 常见错误
 
@@ -114,6 +167,32 @@
 }
 ```
 
+### 排序
+
+```json
+{
+  "action": "list",
+  "app_token": "S404bxxxxx",
+  "table_id": "tblxxxxx",
+  "sort": [
+    {"field_name": "签约日期", "desc": true},
+    {"field_name": "客户名称", "desc": false}
+  ]
+}
+```
+
+### 分页
+
+```json
+{
+  "action": "list",
+  "app_token": "S404bxxxxx",
+  "table_id": "tblxxxxx",
+  "page_size": 100,
+  "page_token": "xxx_token_from_previous_response"
+}
+```
+
 ## 筛选操作符
 
 | 操作符 | 说明 |
@@ -128,3 +207,27 @@
 | isGreaterEqual | 大于等于 |
 | isLess | 小于 |
 | isLessEqual | 小于等于 |
+
+## 视图管理
+
+### 创建视图
+
+```json
+{
+  "action": "create",
+  "app_token": "S404bxxxxx",
+  "table_id": "tblxxxxx",
+  "view_name": "我的视图",
+  "view_type": "kanban"
+}
+```
+
+### 视图类型
+
+| 类型 | 说明 |
+|------|------|
+| grid | 表格视图（默认） |
+| kanban | 看板视图 |
+| gallery | 画廊视图 |
+| gantt |甘特图视图 |
+| form | 表单视图 |

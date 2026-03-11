@@ -39,6 +39,15 @@ export default defineConfig({
           ]
         },
         {
+          text: '进阶',
+          items: [
+            { text: '调试与错误处理', link: '/guide/troubleshooting' },
+            { text: '最佳实践', link: '/guide/best-practices' },
+            { text: '高级功能', link: '/guide/advanced' },
+            { text: 'API 限制与配额', link: '/guide/limits' },
+          ]
+        },
+        {
           text: '功能模块',
           items: [
             { text: '消息管理', link: '/tools/messaging' },
@@ -59,6 +68,15 @@ export default defineConfig({
             { text: 'Configuration', link: '/en/guide/configuration' },
             { text: 'Permissions', link: '/en/guide/permissions' },
             { text: 'Security', link: '/en/guide/security' },
+          ]
+        },
+        {
+          text: 'Advanced',
+          items: [
+            { text: 'Troubleshooting', link: '/en/guide/troubleshooting' },
+            { text: 'Best Practices', link: '/en/guide/best-practices' },
+            { text: 'Advanced Features', link: '/en/guide/advanced' },
+            { text: 'API Limits', link: '/en/guide/limits' },
           ]
         },
         {
